@@ -15,16 +15,17 @@
 
 ## Short description (≤80)
 
-Hear Śrīla Prabhupāda's lectures daily. Track progress, bookmark, listen offline.
+Listen to Srila Prabhupada's lectures daily. Track progress, bookmark, offline.
 
 ## Full description (≤4000)
 
-Shravanam is a quiet, focused companion for hearing the lectures of His Divine
-Grace A. C. Bhaktivedanta Swami Prabhupāda.
-
-More than 6,000 English lectures, conversations and morning walks from 1966 to
-1977 are indexed and ready to hear, streamed from the free ISKCON Desire Tree
-audio library.
+Shravanam is a free, private listening app for over 6,000 English lectures,
+conversations, and morning walks by Srila Prabhupada, recorded from 1966 to
+1977. Browse by topic or calendar date, search by verse, place, or title, and
+stream from the ISKCON Desire Tree audio library or download for offline
+listening. The app picks up exactly where you left off, tracks your daily
+hearing with optional gentle goals, and lets you save bookmarks with your own
+notes. No account, no ads, no analytics — everything stays on your phone.
 
 WHAT SHOULD I HEAR NOW?
 Home shows where you left off, with the exact time remaining, your daily goal,
@@ -33,13 +34,13 @@ heard, or something short.
 
 A PLAYER BUILT FOR LECTURES
 • Resume exactly where you stopped, even after the app is closed
-• Speed from 0.75× to 2×, configurable skip back and forward
+• Speed from 0.75x to 2x, configurable skip back and forward
 • Sleep timer, including "end of lecture"
 • Timestamped bookmarks with your own notes
 • Background playback with lock-screen, headset and Bluetooth controls
 
 FIND ANY LECTURE
-• Browse by topic — Bhagavad-gītā by chapter, Śrīmad-Bhāgavatam by canto
+• Browse by topic — Bhagavad-gita by chapter, Srimad-Bhagavatam by canto
 • Browse by calendar day across all years
 • Instant search by title, place, date or verse: "SB 1.2.6", "Bombay 1974",
   "Morning Walk" — diacritics optional
@@ -47,7 +48,7 @@ FIND ANY LECTURE
 REMEMBER YOUR HEARING
 • Today, this week, this month and all-time listening
 • Optional daily goal and gentle reminder — no guilt, no gamification
-• Favourites, playlists, history and completed lectures
+• Favorites, playlists, history and completed lectures
 
 LISTEN OFFLINE
 Download lectures for hearing without a connection. Resumable, pausable, and
