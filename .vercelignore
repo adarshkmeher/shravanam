@@ -1,0 +1,15 @@
+# Ignore everything except the public directory and vercel config
+.dart_tool/
+.git/
+android/
+assets/
+build/
+lib/
+test/
+tool/
+play_store/
+*.lock
+*.yaml
+*.md
+.flutter-plugins
+.flutter-plugins-dependencies
