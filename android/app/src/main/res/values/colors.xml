@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the Flutter theme surface so there is no flash between the
+         system splash and the first Flutter frame. -->
+    <color name="window_background">#FBF7F0</color>
+</resources>
