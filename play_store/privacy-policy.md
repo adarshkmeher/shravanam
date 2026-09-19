@@ -47,4 +47,4 @@ Any change to this policy will be published at this address with a new date.
 
 ## Contact
 
-adarsh.founder@gmail.com
+adarshkmeher@gmail.com

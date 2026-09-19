@@ -3,320 +3,606 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Shravanam</title>
-  <meta name="description" content="Privacy policy for Shravanam, a personal Śrīla Prabhupāda hearing companion for Android.">
+  <title>Shravanam — Hear Śrīla Prabhupāda, Every Day</title>
+  <meta name="description" content="A quiet, focused companion for hearing the 6,000+ lectures of His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda. No ads, no accounts, no tracking.">
+  <meta property="og:title" content="Shravanam — Hear Śrīla Prabhupāda, Every Day">
+  <meta property="og:description" content="6,000+ lectures. Offline-ready. Private by design. Free forever.">
+  <meta property="og:image" content="/feature-graphic.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/icon-512.png">
   <style>
     :root {
-      --bg: #fefcf9;
-      --text: #2c2416;
-      --accent: #b8860b;
+      --saffron: #B2560D;
+      --clay: #7A3B12;
+      --deep-clay: #5C2A0A;
+      --cream: #FBF7F0;
+      --ink: #23201C;
+      --warm-gold: #E9A66A;
+      --light-saffron: #D4864A;
+      --pale-cream: #FDF9F3;
       --muted: #8a7a62;
-      --card-bg: #fff8ef;
       --border: #e8dcc8;
-      --link: #8b6914;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #1a1612;
-        --text: #e8dcc8;
-        --accent: #d4a843;
-        --muted: #a08b6e;
-        --card-bg: #241f18;
-        --border: #3a3228;
-        --link: #d4a843;
-      }
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Georgia', 'Times New Roman', serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-      padding: 2rem 1rem;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--clay) 0%, var(--saffron) 50%, var(--light-saffron) 100%);
+      color: white;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 22px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero .sanskrit {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      opacity: 0.75;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      line-height: 1.5;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat .number {
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .hero-stat .label {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: white;
+      color: var(--clay);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .app-name {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 0.25rem;
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    h1 {
-      font-size: 1.6rem;
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
       font-weight: 700;
       margin-bottom: 0.5rem;
-      color: var(--text);
+      color: var(--clay);
     }
 
-    .last-updated {
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    /* ─── FEATURE GRID ─── */
+    .features {
+      background: var(--pale-cream);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+
+    .feature-card:hover {
+      box-shadow: 0 4px 24px rgba(178,86,13,0.08);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--saffron), var(--light-saffron));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-it-works {
+      background: var(--cream);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      counter-reset: step;
+    }
+
+    .step {
+      text-align: center;
+      counter-increment: step;
+    }
+
+    .step::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--clay));
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .step p {
       font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 2rem;
-      font-style: italic;
     }
 
-    h2 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.01em;
+    /* ─── PRIVACY BANNER ─── */
+    .privacy-section {
+      background: var(--ink);
+      color: var(--cream);
     }
 
-    p {
-      margin-bottom: 1rem;
-    }
-
-    .summary-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 1rem 1.25rem;
-      border-radius: 4px;
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
       margin-bottom: 1.5rem;
-      font-weight: 600;
     }
 
-    ul {
-      list-style: none;
-      padding-left: 0;
-      margin-bottom: 1rem;
+    .privacy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
     }
 
-    ul li {
-      padding: 0.35rem 0;
-      padding-left: 1.5rem;
-      position: relative;
+    .privacy-item .check {
+      color: var(--warm-gold);
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      line-height: 1.4;
     }
 
-    ul li::before {
-      content: "•";
-      position: absolute;
-      left: 0.25rem;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .permissions-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 1rem;
-    }
-
-    .permissions-table th,
-    .permissions-table td {
-      text-align: left;
-      padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid var(--border);
+    .privacy-item p {
       font-size: 0.95rem;
+      opacity: 0.85;
     }
 
-    .permissions-table th {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .privacy-section .section-title {
+      color: var(--warm-gold);
     }
 
-    .permissions-table tr:last-child td {
-      border-bottom: none;
+    .privacy-section .section-subtitle {
+      color: rgba(251,247,240,0.6);
     }
 
-    a {
-      color: var(--link);
+    .privacy-link {
+      color: var(--warm-gold);
       text-decoration: underline;
-      text-decoration-color: var(--border);
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
     }
 
-    a:hover {
-      text-decoration-color: var(--link);
+    /* ─── ATTRIBUTION ─── */
+    .attribution {
+      background: var(--pale-cream);
+      border-top: 1px solid var(--border);
     }
 
+    .attribution-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.8;
+    }
+
+    .attribution-text a {
+      color: var(--clay);
+    }
+
+    /* ─── FOOTER ─── */
     footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 2px solid var(--border);
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
-    footer a {
-      color: var(--muted);
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
-    code {
-      font-family: 'Menlo', 'Consolas', monospace;
-      font-size: 0.9em;
-      background: var(--card-bg);
-      padding: 0.1em 0.35em;
-      border-radius: 3px;
-      border: 1px solid var(--border);
+    .footer-brand {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--clay);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--clay);
+    }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      opacity: 0.7;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      section { padding: 3rem 1.25rem; }
+      .hero-stats { gap: 1.5rem; }
+      .hero-stat .number { font-size: 1.6rem; }
+      .footer-inner { justify-content: center; text-align: center; }
+    }
+
+    /* ─── DARK MODE ─── */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --cream: #14120F;
+        --pale-cream: #1a1714;
+        --ink: #e8dcc8;
+        --muted: #a08b6e;
+        --border: #3a3228;
+      }
+
+      .feature-card {
+        background: #1e1b16;
+      }
+
+      .btn-primary {
+        background: var(--warm-gold);
+        color: #14120F;
+      }
+
+      .privacy-section {
+        background: #0d0b09;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="app-name">श्रवणम्</div>
-      <div class="subtitle">Shravanam — A Personal Hearing Companion</div>
-    </header>
 
-    <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated: 19 September 2026</p>
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <img src="/icon-512.png" alt="Shravanam app icon" class="hero-icon">
+    <h1>Shravanam</h1>
+    <p class="sanskrit">श्रवणम् — Hearing</p>
+    <p class="tagline">
+      A quiet, focused companion for hearing the lectures of
+      His Divine Grace A.&nbsp;C.&nbsp;Bhaktivedanta Swami Prabhupāda.
+    </p>
 
-    <div class="summary-box">
-      Shravanam does not collect, store or share any personal data.
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">6,160</span>
+        <span class="label">Lectures</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">1966–77</span>
+        <span class="label">Spanning</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">100%</span>
+        <span class="label">Free &amp; Private</span>
+      </div>
     </div>
 
-    <h2>About Shravanam</h2>
-    <p>
-      Shravanam (package <code>com.shravanam.app</code>) is a personal listening
-      companion for the lectures of His Divine Grace A.&nbsp;C.&nbsp;Bhaktivedanta
-      Swami Prabhupāda. It indexes over 6,000 English lectures (1966–1977)
-      published by <a href="https://audio.iskcondesiretree.com" rel="noopener">ISKCON Desire Tree</a>
-      and provides a focused listening experience: discover, listen, continue,
-      and remember.
-    </p>
+    <div class="cta-group">
+      <a href="https://play.google.com/store/apps/details?id=com.shravanam.app" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 01-.61-.92V2.734c0-.384.22-.72.61-.92zM14.5 12.707l2.55 2.55-8.61 4.89 6.06-7.44zM17.74 10.2L20.18 11.6c.57.33.57 1.15 0 1.48l-2.43 1.4-2.77-2.48 2.77-2.48l-.01.68zM8.44 4.853l8.61 4.89-2.55 2.55-6.06-7.44z"/></svg>
+        Download on Google Play
+      </a>
+      <a href="#features" class="btn btn-secondary">Learn More ↓</a>
+    </div>
+  </section>
 
-    <h2>What Stays on Your Device</h2>
-    <p>
-      All of the following data is stored only in the app's private storage on
-      your device. It is never uploaded anywhere and is permanently deleted when
-      you uninstall the app or clear its data:
-    </p>
-    <ul>
-      <li>Listening history and playback positions</li>
-      <li>Completion status and listening statistics</li>
-      <li>Favourites, playlists, bookmarks and notes</li>
-      <li>Downloaded audio files</li>
-      <li>Settings and daily hearing goal preferences</li>
-    </ul>
+  <!-- ─── FEATURES ─── -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <h2 class="section-title">Built for daily hearing</h2>
+      <p class="section-subtitle">
+        Everything you need to discover, listen, continue and remember —
+        nothing you don't.
+      </p>
 
-    <h2>Network Connections</h2>
-    <p>
-      The app connects only to <code>audio.iskcondesiretree.com</code>, and only
-      when you choose to:
-    </p>
-    <ul>
-      <li><strong>Stream</strong> a lecture you selected</li>
-      <li><strong>Download</strong> a lecture you requested</li>
-      <li><strong>Update the lecture index</strong> when you ask for it in Settings</li>
-    </ul>
-    <p>
-      As with visiting any website, that server receives your IP address and
-      standard HTTP request information. Shravanam sends nothing else. The server
-      is operated independently by ISKCON Desire Tree; its own policies apply to it.
-    </p>
-    <p>
-      On first launch, the app works fully offline using an index bundled inside
-      the APK — no network call is needed to browse or search the library.
-    </p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏠</div>
+          <h3>What should I hear now?</h3>
+          <p>Continue where you left off, see today's goal, and get transparent suggestions — a lecture from today's date, more of the same, or something short.</p>
+        </div>
 
-    <h2>What the App Does Not Do</h2>
-    <ul>
-      <li>No account, sign-in or registration of any kind</li>
-      <li>No analytics, advertising, tracking or crash-reporting SDKs</li>
-      <li>No access to contacts, location, camera, microphone or files outside the app</li>
-      <li>No data sent to any server controlled by the developer</li>
-      <li>No automatic or bulk downloads</li>
-    </ul>
+        <div class="feature-card">
+          <div class="feature-icon">🎧</div>
+          <h3>A real lecture player</h3>
+          <p>Speed 0.75×–2×, configurable skip, sleep timer, timestamped bookmarks with notes, queue, and full background playback with lock-screen controls.</p>
+        </div>
 
-    <h2>Permissions</h2>
-    <table class="permissions-table">
-      <thead>
-        <tr>
-          <th>Permission</th>
-          <th>Purpose</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Internet / network state</td>
-          <td>Streaming, downloads, and Wi-Fi-only download check</td>
-        </tr>
-        <tr>
-          <td>Notifications</td>
-          <td>Playback controls and the optional daily hearing reminder</td>
-        </tr>
-        <tr>
-          <td>Foreground service (media playback)</td>
-          <td>Keeps audio playing when the screen is off</td>
-        </tr>
-        <tr>
-          <td>Run at startup</td>
-          <td>Restores the daily reminder after a reboot, if enabled</td>
-        </tr>
-      </tbody>
-    </table>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Find anything instantly</h3>
+          <p>Search by title, place, date or verse. "SB 1.2.6", "Bombay 1974", "Morning Walk" — diacritics optional. Results appear as you type.</p>
+        </div>
 
-    <h2>Children's Privacy</h2>
-    <p>
-      The app is not directed at children under 13 and does not knowingly collect
-      any data from anyone, regardless of age.
-    </p>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Track your hearing</h3>
+          <p>Daily, weekly, monthly and all-time listening. Optional gentle goals — no guilt messaging, no gamification. Streaks that never punish you.</p>
+        </div>
 
-    <h2>Data Safety</h2>
-    <ul>
-      <li><strong>Data collected:</strong> None</li>
-      <li><strong>Data shared:</strong> None</li>
-      <li><strong>Data encrypted in transit:</strong> Yes — all connections use HTTPS; cleartext traffic is disabled</li>
-      <li><strong>User data deletion:</strong> Not applicable — no data is collected by the developer</li>
-    </ul>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Browse by topic &amp; date</h3>
+          <p>16 topics with Bhagavad-gītā by chapter, Śrīmad-Bhāgavatam by canto, plus a calendar view by month and day across all years.</p>
+        </div>
 
-    <h2>Third-Party Services</h2>
-    <p>
-      Shravanam does not integrate any third-party SDKs for analytics,
-      advertising, or crash reporting. The only external service used is the
-      ISKCON Desire Tree audio server for lecture content.
-    </p>
+        <div class="feature-card">
+          <div class="feature-icon">📥</div>
+          <h3>Download &amp; listen offline</h3>
+          <p>Resumable, pausable downloads. Wi-Fi-only by default. Nothing is ever downloaded automatically. The lecture index works fully offline from day one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h2>Changes to This Policy</h2>
-    <p>
-      Any changes to this privacy policy will be published at this address with an
-      updated date. Since the app collects no data, changes are unlikely.
-    </p>
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="how-it-works">
+    <div class="section-inner">
+      <h2 class="section-title">Simple by design</h2>
+      <p class="section-subtitle">Install and start hearing. No setup, no sign-in.</p>
 
-    <h2>Contact</h2>
-    <p>
-      If you have questions or concerns about this privacy policy, please contact:<br>
-      <a href="mailto:adarsh.founder@gmail.com">adarsh.founder@gmail.com</a>
-    </p>
+      <div class="steps">
+        <div class="step">
+          <h3>Install</h3>
+          <p>Download from Google Play. Opens instantly — no account needed.</p>
+        </div>
+        <div class="step">
+          <h3>Discover</h3>
+          <p>Browse 6,160 lectures by topic, date, or search. The full library is available offline.</p>
+        </div>
+        <div class="step">
+          <h3>Listen</h3>
+          <p>Stream or download. Set your pace. Resume exactly where you stopped.</p>
+        </div>
+        <div class="step">
+          <h3>Remember</h3>
+          <p>Bookmark moments, track your progress, and build a quiet daily practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      <p>Shravanam is an independent app and is not affiliated with, endorsed by, or operated by ISKCON Desire Tree or ISKCON.</p>
-      <p style="margin-top: 0.5rem;">© 2026 Shravanam</p>
-    </footer>
-  </div>
+  <!-- ─── PRIVACY ─── -->
+  <section class="privacy-section" id="privacy">
+    <div class="section-inner">
+      <h2 class="section-title">Private by design</h2>
+      <p class="section-subtitle">Your hearing is between you and Prabhupāda.</p>
+
+      <div class="privacy-grid">
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>No account or sign-in required</p>
+        </div>
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>No analytics or tracking SDKs</p>
+        </div>
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>No ads, ever</p>
+        </div>
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>No data leaves your phone</p>
+        </div>
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>All data deleted on uninstall</p>
+        </div>
+        <div class="privacy-item">
+          <span class="check">✓</span>
+          <p>HTTPS only — cleartext disabled</p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 1rem;">
+        Read the full <a href="/privacy-policy" class="privacy-link">Privacy Policy</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── ATTRIBUTION ─── -->
+  <section class="attribution">
+    <div class="section-inner">
+      <h2 class="section-title">Attribution</h2>
+      <p class="attribution-text">
+        All audio is streamed directly from
+        <a href="https://audio.iskcondesiretree.com" rel="noopener" target="_blank">audio.iskcondesiretree.com</a>,
+        which publishes these lectures of His Divine Grace A.&nbsp;C.&nbsp;Bhaktivedanta
+        Swami Prabhupāda as a free, donation-supported service. The lectures are
+        the property of their respective rights holders, including the
+        Bhaktivedanta Book Trust.
+        <br><br>
+        Shravanam is an independent app and is not affiliated with, endorsed by,
+        or operated by ISKCON Desire Tree or ISKCON.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">श्रवणम् Shravanam</span>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="/privacy-policy">Privacy Policy</a></li>
+        <li><a href="mailto:adarshkmeher@gmail.com">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 Shravanam. Free and open. Made with devotion.</p>
+    </div>
+  </footer>
+
 </body>
 </html>

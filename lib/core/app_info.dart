@@ -11,4 +11,4 @@ Shravanam does not collect, store or share any personal data.
 • To stream or download a lecture, or to update the lecture index, the app connects directly to audio.iskcondesiretree.com. As with any website, that server can see your IP address. No other information is sent.
 • Notification permission is used only for playback controls and the optional daily reminder you switch on yourself.
 
-Questions: adarsh.founder@gmail.com''';
+Questions: adarshkmeher@gmail.com''';

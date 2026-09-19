@@ -10,7 +10,7 @@
 | Tags | Audio lectures, Spirituality |
 | Contains ads | No |
 | In-app purchases | No |
-| Contact email | adarsh.founder@gmail.com |
+| Contact email | adarshkmeher@gmail.com |
 | Privacy policy URL | host `privacy-policy.md` publicly (GitHub Pages, Google Sites, Notion) and paste the link |
 
 ## Short description (≤80)
