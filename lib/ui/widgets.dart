@@ -2,6 +2,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 
 import '../core/format.dart';
+import '../core/lecture_links.dart';
 import '../data/app_controller.dart';
 import '../data/models.dart';
 import 'theme.dart';
@@ -469,8 +470,8 @@ Future<void> showLectureActions(
     context: context,
     showDragHandle: true,
     builder: (sheetContext) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      child: ListView(
+        shrinkWrap: true,
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -488,6 +489,14 @@ Future<void> showLectureActions(
             ),
           ),
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.share_outlined),
+            title: const Text('Share lecture'),
+            onTap: () {
+              Navigator.pop(sheetContext);
+              shareLecture(context, lecture);
+            },
+          ),
           ListTile(
             leading: const Icon(Icons.play_arrow),
             title: const Text('Play now'),
@@ -652,4 +661,18 @@ Future<String?> promptForText(
       ],
     ),
   );
+}
+
+
+Future<void> shareLecture(BuildContext context, Lecture lecture) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await LectureLinks.share(lecture.path, lecture.title);
+  } catch (_) {
+    if (messenger.mounted) {
+      messenger.showSnackBar(const SnackBar(
+        content: Text('Unable to share this lecture. Please try again later.'),
+      ));
+    }
+  }
 }

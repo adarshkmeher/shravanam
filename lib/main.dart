@@ -7,6 +7,7 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'audio/audio_handler.dart';
+import 'core/lecture_links.dart';
 import 'data/app_controller.dart';
 import 'data/catalog.dart';
 import 'data/database.dart';
@@ -54,18 +55,27 @@ Future<void> main() async {
     handler: handler,
   );
 
-  runApp(ShravanamApp(controller: controller));
+  final ready = Completer<void>();
+  runApp(ShravanamApp(controller: controller, ready: ready.future));
 
   unawaited(() async {
-    await catalog.load();
-    await downloads.load();
-    await controller.init();
+    try {
+      await catalog.load();
+      await downloads.load();
+      await controller.init();
+      ready.complete();
+    } catch (error, stack) {
+      ready.completeError(error, stack);
+      return;
+    }
     await Reminders.instance.configure(settings);
   }());
 }
 
 class ShravanamApp extends StatefulWidget {
-  const ShravanamApp({super.key, required this.controller});
+  const ShravanamApp({super.key, required this.controller, this.ready});
+
+  final Future<void>? ready;
 
   final AppController controller;
 
@@ -126,14 +136,16 @@ class _ShravanamAppState extends State<ShravanamApp> with WidgetsBindingObserver
             child: child!,
           );
         },
-        home: AppShell(controller: widget.controller),
+        home: AppShell(controller: widget.controller, ready: widget.ready),
       ),
     );
   }
 }
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.controller});
+  const AppShell({super.key, required this.controller, this.ready});
+
+  final Future<void>? ready;
 
   final AppController controller;
 
@@ -143,6 +155,9 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _index = 0;
+  bool _linksReady = false;
+  bool _openingLink = false;
+  String? _pendingLink;
 
   AppController get c => widget.controller;
 
@@ -150,12 +165,70 @@ class _AppShellState extends State<AppShell> {
   void initState() {
     super.initState();
     c.snack.addListener(_showSnack);
+    LectureLinks.channel.setMethodCallHandler((call) async {
+      if (call.method == 'linkAvailable') await _takeLink();
+    });
+    unawaited(_takeLink());
+    unawaited(_waitForStartup());
   }
 
   @override
   void dispose() {
+    LectureLinks.channel.setMethodCallHandler(null);
     c.snack.removeListener(_showSnack);
     super.dispose();
+  }
+
+  Future<void> _waitForStartup() async {
+    try {
+      await widget.ready;
+      // Navigation requires the first MaterialApp frame to have completed.
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+      _linksReady = true;
+      await _openPendingLink();
+    } catch (_) {
+      if (mounted) c.snack.value = 'Unable to load the library. Please reopen Shravanam.';
+    }
+  }
+
+  Future<void> _takeLink() async {
+    try {
+      final value = await LectureLinks.channel.invokeMethod<String>('takeLink');
+      if (!mounted || value == null) return;
+      _pendingLink = value;
+      await _openPendingLink();
+    } catch (_) {
+      // No Android channel in desktop/widget tests.
+    }
+  }
+
+  Future<void> _openPendingLink() async {
+    if (!_linksReady || _openingLink || !mounted) return;
+    _openingLink = true;
+    try {
+      while (_pendingLink != null && mounted) {
+        final path = LectureLinks.parse(_pendingLink!);
+        _pendingLink = null;
+        final lecture = path == null ? null : c.catalog.lecture(path);
+        if (lecture == null) {
+          c.snack.value = 'This shared lecture is not available in your library.';
+          continue;
+        }
+        try {
+          await c.play(lecture);
+          if (!mounted) return;
+          if (c.current?.path == path) {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            _openPlayer();
+          }
+        } catch (_) {
+          if (mounted) c.snack.value = 'Unable to open this lecture. Please try again.';
+        }
+      }
+    } finally {
+      _openingLink = false;
+    }
   }
 
   void _showSnack() {
@@ -340,3 +413,4 @@ class Reminders {
     }
   }
 }
+

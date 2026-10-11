@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Listen on Shravanam</title>
+  <style>
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fff9ee;color:#30271c;font:18px/1.6 system-ui,sans-serif}
+    main{max-width:420px;padding:32px;text-align:center}img{border-radius:24px}
+    h1{font-size:30px;line-height:1.2}a{display:block;margin:16px 0;padding:14px 24px;border-radius:16px;color:#fff;background:#945313;text-decoration:none;font-weight:600}
+    a.secondary{background:transparent;color:#945313;border:1px solid currentColor}p{color:#655749}[hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/icon-512.png" width="88" height="88" alt="Shravanam">
+    <h1>Hear this lecture</h1>
+    <p id="message">Open this recording in Shravanam, or get the free app.</p>
+    <a id="open" hidden>Open in Shravanam</a>
+    <a id="store" class="secondary" href="https://play.google.com/store/apps/details?id=com.shravanam.app">Get it on Google Play</a>
+    <noscript><p>Install Shravanam, then tap the shared link again.</p></noscript>
+  </main>
+  <script src="/listen.js"></script>
+</body>
+</html>
