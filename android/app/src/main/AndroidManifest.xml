@@ -34,7 +34,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="unconfigured.invalid" android:path="/listen" />
+                <data android:scheme="https" android:host="shravanam-eight.vercel.app" android:path="/listen" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

@@ -6,27 +6,35 @@ lecture's stable identity. Installed, verified builds open that recording after
 startup finishes; the normal playback code uses downloads when available and
 otherwise streams. Unknown recordings and malformed links show a message.
 
-## Release configuration (required)
+## Configured production links
 
-The repository does not currently specify a public website hostname or Play App
-Signing SHA-256 fingerprint. Sharing deliberately refuses to generate links for
-the reserved `unconfigured.invalid` placeholder. Do not release this branch with
-that placeholder. No signing secret is needed, only the public fingerprint.
+- Website: `https://shravanam-eight.vercel.app`
+- Android application ID: `com.shravanam.app`
+- Play App Signing SHA-256 supplied by the owner:
+  `90:B4:3D:FA:EA:D4:6F:9D:A2:61:77:44:FD:06:00:A5:3C:CD:9B:E7:5D:4C:B4:5A:64:07:C3:F4:FB:21:A7:0C`
 
-1. Obtain the production HTTPS hostname serving this repository's `public/`
-   directory, and the **App signing key certificate SHA-256** from Play Console
-   (not the upload key certificate).
-2. Run `python tool/configure_links.py --host YOUR_HOST --sha256 YOUR_SHA256`.
-   Repeat `--sha256` for each legitimate signing certificate if needed. This
-   updates the Dart host, Android intent filter, and website `assetlinks.json`
-   together. Commit those generated changes.
-3. Deploy the website. Verify `https://YOUR_HOST/.well-known/assetlinks.json`
-   returns HTTP 200 JSON without authentication or redirects, and `/listen`
-   serves `listen.html`. The existing Vercel config includes the route.
-4. Build, test, and release the updated Android app via the usual Play workflow,
+The Dart host, Android intent filter and `public/.well-known/assetlinks.json`
+are configured consistently. Audio remains on its existing source server;
+Vercel only serves the link fallback page and domain association.
+
+## Release steps
+
+1. Deploy the website changes. Verify
+   `https://shravanam-eight.vercel.app/.well-known/assetlinks.json` returns HTTP
+   200 JSON without authentication or redirects, and `/listen` serves
+   `listen.html`. The Vercel config includes this route.
+2. Build, test, and release the updated Android app via the usual Play workflow,
    increasing the version code as part of that release. The target listing is
-   `https://play.google.com/store/apps/details?id=com.shravanam.app`, matching
-   the existing website and Gradle application ID. Confirm it is published.
+   `https://play.google.com/store/apps/details?id=com.shravanam.app`.
+3. Verify links using a Play-signed installation. A locally signed debug APK
+   will not verify against the Play certificate unless its fingerprint is also
+   configured for the host.
+
+To change the host or certificate later, run
+`python tool/configure_links.py --host YOUR_HOST --sha256 YOUR_SHA256`.
+Repeat `--sha256` for additional legitimate signing certificates, then commit
+and deploy the generated files. Use the App signing certificate, not the upload
+key certificate. No private signing key is required for this configuration.
 
 Verified Android App Links are what make installed-app opening automatic. If the
 app is absent, Android opens the website and the page redirects to Google Play.
