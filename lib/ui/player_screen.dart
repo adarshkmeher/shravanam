@@ -50,6 +50,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
             title: Text(lecture.meta.kind, style: theme.textTheme.titleSmall),
             actions: [
               IconButton(
+                tooltip: 'Share lecture',
+                icon: const Icon(Icons.share_outlined),
+                onPressed: () => shareLecture(context, lecture),
+              ),
+              IconButton(
                 tooltip: isFav ? 'Remove from favourites' : 'Save to favourites',
                 icon: Icon(isFav ? Icons.bookmark : Icons.bookmark_border),
                 onPressed: () => c.toggleFavorite(lecture.path),
@@ -548,3 +553,4 @@ class _BottomBar extends StatelessWidget {
     );
   }
 }
+

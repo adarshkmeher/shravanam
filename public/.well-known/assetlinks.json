@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shravanam.app",
+      "sha256_cert_fingerprints": [
+        "90:B4:3D:FA:EA:D4:6F:9D:A2:61:77:44:FD:06:00:A5:3C:CD:9B:E7:5D:4C:B4:5A:64:07:C3:F4:FB:21:A7:0C"
+      ]
+    }
+  }
+]

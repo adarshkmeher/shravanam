@@ -1,0 +1,65 @@
+name: Android release bundle
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: "true"
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      DART_SUPPRESS_ANALYTICS: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.3"
+          channel: stable
+          cache: true
+      - run: flutter --disable-analytics
+      - run: flutter pub get
+      - run: flutter analyze --no-pub
+      - run: flutter test --no-pub
+      - run: node --test test/listen_test.cjs
+      - name: Prepare unsigned bundle for local signing
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          assert not Path("android/key.properties").exists(), "Signing credentials must remain outside CI"
+          path = Path("android/app/build.gradle.kts")
+          text, count = re.subn(
+              r'signingConfig = if \(keystorePropertiesFile\.exists\(\)\)\s+signingConfigs\.getByName\("release"\)\s+else\s+signingConfigs\.getByName\("debug"\)',
+              "signingConfig = null",
+              path.read_text(),
+          )
+          assert count == 1, "Expected exactly one release signing block"
+          path.write_text(text)
+      - name: Build release bundle
+        run: flutter build appbundle --release --no-pub --build-number=2
+      - name: Check bundle is unsigned
+        shell: python
+        run: |
+          from pathlib import Path
+          import zipfile
+          bundle = Path("build/app/outputs/bundle/release/app-release.aab")
+          with zipfile.ZipFile(bundle) as archive:
+              assert archive.testzip() is None
+              assert not any(n.upper().startswith("META-INF/") and n.upper().endswith((".RSA", ".DSA", ".EC", ".SF")) for n in archive.namelist())
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shravanam-unsigned-build-2
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
