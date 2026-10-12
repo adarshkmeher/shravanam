@@ -34,7 +34,9 @@ class LectureLinks {
     if (!path.startsWith('/') || path.startsWith('//') ||
         path.contains('\\') || path.contains(RegExp(r'[\x00-\x1f]')) ||
         path.split('/').any((part) => part == '.' || part == '..') ||
-        !path.toLowerCase().endsWith('.mp3')) return null;
+        !path.toLowerCase().endsWith('.mp3')) {
+      return null;
+    }
     return path;
   }
 
